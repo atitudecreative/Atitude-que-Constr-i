@@ -5,8 +5,10 @@
   align-items: stretch;
   gap: 14px;
   padding: 20px 16px;
+  border: 2px solid var(--color-red);
   border-radius: 20px;
-  background: var(--color-cream);
+  background: var(--color-paper);
+  box-shadow: 0 6px 0 var(--color-red);
 }
 
 @media (min-width: 768px) {
@@ -42,8 +44,8 @@
 }
 
 .box:focus-within {
-  border-color: var(--color-green);
-  box-shadow: 0 0 0 1px var(--color-green);
+  border-color: var(--color-red);
+  box-shadow: 0 0 0 1px var(--color-red);
 }
 
 .invalid .box {
@@ -52,7 +54,7 @@
 }
 
 .label {
-  color: var(--color-orange);
+  color: var(--color-red);
 }
 
 .input {
@@ -111,7 +113,7 @@
   width: 20px;
   height: 20px;
   margin: 0;
-  accent-color: var(--color-green);
+  accent-color: var(--color-red);
   cursor: pointer;
 }
 
@@ -149,5 +151,5 @@
 }
 
 .successTitle {
-  color: var(--color-green);
+  color: var(--color-red);
 }

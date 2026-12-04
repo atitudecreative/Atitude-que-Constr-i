@@ -7,7 +7,7 @@ function CardBody({ method }: { method: ContributionMethod }) {
   const text = method.published ? method.description : method.pendingDescription
   return (
     <>
-      <p className={`${styles.eyebrowOrange} t-eyebrow`}>{copy.cardEyebrow}</p>
+      <p className={`${styles.eyebrowAccent} t-eyebrow`}>{copy.cardEyebrow}</p>
       <h3 className={`${styles.cardTitle} t-heading-sm`}>{method.title}</h3>
       <p className={`${styles.cardText} t-ui`}>{text}</p>
       {method.published && method.code === 'pix' && method.pixKey && (
@@ -21,11 +21,11 @@ function CardBody({ method }: { method: ContributionMethod }) {
 
 export function Contribute({ methods }: { methods: ContributionMethod[] }) {
   return (
-    <section id={anchors.contribute} className={`${styles.section} ${styles.orange}`} aria-labelledby="contribute-title">
+    <section id={anchors.contribute} className={`${styles.section} ${styles.cream} ${styles.paper}`} aria-labelledby="contribute-title">
       <div className={`${styles.inner} ${styles.contribute}`}>
         <div className={styles.contributeHeader}>
-          <p className="t-eyebrow">{copy.eyebrow}</p>
-          <h2 id="contribute-title" className="t-heading">
+          <p className={`${styles.eyebrowAccent} t-eyebrow`}>{copy.eyebrow}</p>
+          <h2 id="contribute-title" className={`${styles.titleAccent} t-heading`}>
             {copy.title}
           </h2>
           <p className="t-body">

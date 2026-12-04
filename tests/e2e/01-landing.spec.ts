@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 // Alturas das seções nos frames do Figma (Status, Header, Hero, Purpose, Progress, Contribute, Gallery, Contact, Footer).
 // Contato é maior no site por causa da caixa de consentimento LGPD (desvio documentado).
-// Hero (cartão expandido com o pastor), progresso (carrossel no lugar do muro) e rodapé (dados institucionais) mudaram depois do V1 e não seguem mais essas alturas.
+// Hero (cartão expandido com o pastor), progresso (carrossel no lugar do muro), galeria (folga para as bordas de papel rasgado do rebranding) e rodapé (dados institucionais) mudaram depois do V1 e não seguem mais essas alturas.
 const FIGMA: Record<number, number[]> = {
   1440: [40, 101.35, 636, 386, 688, 550, 724, 572, 226.93],
   1280: [40, 101.35, 636, 414, 688, 574, 724, 572, 226.93],
@@ -10,7 +10,7 @@ const FIGMA: Record<number, number[]> = {
   375: [52, 80, 848, 630, 1220, 938, 1012, 790, 291.77],
 }
 const CONTACT = 7
-const CHANGED_AFTER_V1 = [2, 4, 8]
+const CHANGED_AFTER_V1 = [2, 4, 6, 8]
 
 for (const width of Object.keys(FIGMA).map(Number)) {
   test.describe(`landing ${width}px`, () => {
