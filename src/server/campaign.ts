@@ -21,6 +21,7 @@ export type LandingData = {
   progress: Progress
   methods: ContributionMethod[]
   gallery: (GalleryPhoto | null)[]
+  carousel: GalleryPhoto[]
 }
 
 export async function getSettings(): Promise<Settings> {
@@ -73,26 +74,19 @@ export async function getContributionMethods(): Promise<ContributionMethod[]> {
   }))
 }
 
-export async function getGallery(): Promise<(GalleryPhoto | null)[]> {
-  const rows = await query<{ slot: number; alt_text: string; sha256: string }>(
-    'SELECT slot, alt_text, sha256 FROM gallery_photos ORDER BY slot',
-  )
-  return [1, 2, 3].map((slot) => {
-    const row = rows.find((r) => r.slot === slot)
-    if (!row) return null
-    const version = row.sha256.slice(0, 12)
-    return { slot, altText: row.alt_text, version, src: `/api/media/${slot}?v=${version}` }
-  })
+export function getGallery() {
+  return getPhotos('terreno')
 }
 
 export async function getLandingData(): Promise<LandingData> {
-  const [settings, progress, methods, gallery] = await Promise.all([
+  const [settings, progress, methods, gallery, carousel] = await Promise.all([
     getSettings(),
     getProgress(),
     getContributionMethods(),
     getGallery(),
+    getPhotos('obra'),
   ])
-  return { settings, progress, methods, gallery }
+  return { settings, progress, methods, gallery, carousel: carousel.filter((p) => p !== null) }
 }
 
 export async function updateProgress(input: unknown, userId: string) {
@@ -149,19 +143,39 @@ export function sniffImageType(bytes: Uint8Array): 'image/jpeg' | 'image/png' | 
   return null
 }
 
-export function parseSlot(value: unknown): 1 | 2 | 3 {
+// Coleções de fotos: as 3 do terreno e as do carrossel da prestação de contas.
+// Nomes de tabela fixos (nunca vindos da requisição).
+export const PHOTO_COLLECTIONS = {
+  terreno: { table: 'gallery_photos', slots: 3, entity: 'gallery_photo', mediaPath: '/api/media' },
+  obra: { table: 'carousel_photos', slots: 10, entity: 'carousel_photo', mediaPath: '/api/media/obra' },
+} as const
+export type PhotoCollection = keyof typeof PHOTO_COLLECTIONS
+
+export function parseSlot(value: unknown, collection: PhotoCollection = 'terreno'): number {
   const slot = Number(value)
-  if (slot !== 1 && slot !== 2 && slot !== 3) throw errors.badRequest('Posição da foto inválida.')
+  if (!Number.isInteger(slot) || slot < 1 || slot > PHOTO_COLLECTIONS[collection].slots) throw errors.badRequest('Posição da foto inválida.')
   return slot
 }
 
-export async function savePhoto(slotValue: unknown, file: File | null, altValue: unknown, userId: string) {
-  const slot = parseSlot(slotValue)
+export async function getPhotos(collection: PhotoCollection): Promise<(GalleryPhoto | null)[]> {
+  const { table, slots, mediaPath } = PHOTO_COLLECTIONS[collection]
+  const rows = await query<{ slot: number; alt_text: string; sha256: string }>(`SELECT slot, alt_text, sha256 FROM ${table} ORDER BY slot`)
+  return Array.from({ length: slots }, (_, i) => i + 1).map((slot) => {
+    const row = rows.find((r) => r.slot === slot)
+    if (!row) return null
+    const version = row.sha256.slice(0, 12)
+    return { slot, altText: row.alt_text, version, src: `${mediaPath}/${slot}?v=${version}` }
+  })
+}
+
+export async function savePhoto(slotValue: unknown, file: File | null, altValue: unknown, userId: string, collection: PhotoCollection = 'terreno') {
+  const { table, entity } = PHOTO_COLLECTIONS[collection]
+  const slot = parseSlot(slotValue, collection)
   const altText = altTextSchema.parse(altValue)
   if (!file) {
     // Apenas atualização do texto alternativo.
     const rows = await query<{ slot: number }>(
-      'UPDATE gallery_photos SET alt_text = $2, updated_at = now(), updated_by = $3 WHERE slot = $1 RETURNING slot',
+      `UPDATE ${table} SET alt_text = $2, updated_at = now(), updated_by = $3 WHERE slot = $1 RETURNING slot`,
       [slot, altText, userId],
     )
     if (!rows.length) throw errors.badRequest('Envie uma foto para esta posição.')
@@ -172,28 +186,29 @@ export async function savePhoto(slotValue: unknown, file: File | null, altValue:
     if (!mime) throw errors.badRequest('Formato não suportado. Use JPG, PNG ou WebP.')
     const sha256 = createHash('sha256').update(bytes).digest('hex')
     await query(
-      `INSERT INTO gallery_photos (slot, mime_type, data, size_bytes, sha256, alt_text, updated_by)
+      `INSERT INTO ${table} (slot, mime_type, data, size_bytes, sha256, alt_text, updated_by)
        VALUES ($1, $2, $3, $4, $5, $6, $7)
        ON CONFLICT (slot) DO UPDATE SET mime_type = EXCLUDED.mime_type, data = EXCLUDED.data, size_bytes = EXCLUDED.size_bytes,
          sha256 = EXCLUDED.sha256, alt_text = EXCLUDED.alt_text, updated_at = now(), updated_by = EXCLUDED.updated_by`,
       [slot, mime, Buffer.from(bytes), bytes.length, sha256, altText, userId],
     )
   }
-  await audit(userId, file ? 'upload' : 'update', 'gallery_photo', String(slot), { altText, size: file?.size ?? null })
-  return getGallery()
+  await audit(userId, file ? 'upload' : 'update', entity, String(slot), { altText, size: file?.size ?? null })
+  return getPhotos(collection)
 }
 
-export async function deletePhoto(slotValue: unknown, userId: string) {
-  const slot = parseSlot(slotValue)
-  await query('DELETE FROM gallery_photos WHERE slot = $1', [slot])
-  await audit(userId, 'delete', 'gallery_photo', String(slot))
-  return getGallery()
+export async function deletePhoto(slotValue: unknown, userId: string, collection: PhotoCollection = 'terreno') {
+  const { table, entity } = PHOTO_COLLECTIONS[collection]
+  const slot = parseSlot(slotValue, collection)
+  await query(`DELETE FROM ${table} WHERE slot = $1`, [slot])
+  await audit(userId, 'delete', entity, String(slot))
+  return getPhotos(collection)
 }
 
-export async function readPhoto(slotValue: unknown) {
-  const slot = parseSlot(slotValue)
+export async function readPhoto(slotValue: unknown, collection: PhotoCollection = 'terreno') {
+  const slot = parseSlot(slotValue, collection)
   const rows = await query<{ mime_type: string; data: Buffer; sha256: string }>(
-    'SELECT mime_type, data, sha256 FROM gallery_photos WHERE slot = $1',
+    `SELECT mime_type, data, sha256 FROM ${PHOTO_COLLECTIONS[collection].table} WHERE slot = $1`,
     [slot],
   )
   return rows[0] ?? null

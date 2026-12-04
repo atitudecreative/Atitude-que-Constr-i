@@ -362,33 +362,142 @@
   color: var(--color-cream);
 }
 
-.wall {
+/* Carrossel de fotos da obra (substitui o muro de partes do V1) */
+.carousel {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
 }
 
-/* AQ / Progress / Brick */
-.brick {
+.carouselTrack {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 24px;
+  list-style: none;
+  overscroll-behavior-x: contain;
+}
+
+.carouselTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.carouselTrack:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.carouselSlide {
+  flex: 0 0 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: var(--color-green);
+}
+
+.carouselSlide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carouselPlaceholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 112px;
-  height: 56px;
-  border: 2px solid var(--color-orange);
-  border-radius: var(--radius-brick);
-  background: var(--color-cream);
-  color: var(--color-orange);
+  height: 100%;
+  padding: 24px;
+  background: var(--color-lavender);
+  color: var(--color-black);
+  text-align: center;
 }
 
-/* Parte concluída (estado não desenhado no V1 — decisão provisória documentada) */
-.brickDone {
-  border-color: var(--color-green);
-  background: var(--color-green);
+.carouselControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.carouselArrow {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--color-orange);
+  border-radius: var(--radius-pill);
+  background: var(--color-cream);
+  color: var(--color-orange);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.carouselArrow:hover {
+  background: var(--color-orange);
   color: var(--color-cream);
+}
+
+.carouselDots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Área de toque de 24px com o ponto visível de 10px no centro */
+.carouselDot {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.carouselDot::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--color-cream);
+  opacity: 0.45;
+}
+
+.carouselDotActive::after {
+  inset: 6px;
+  background: var(--color-yellow);
+  opacity: 1;
+}
+
+.carouselArrow:focus-visible,
+.carouselDot:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+@media (min-width: 768px) {
+  .carouselSlide {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (min-width: 1024px) {
+  .carouselTrack {
+    max-height: 600px;
+  }
+  .carouselSlide {
+    max-height: 600px;
+  }
 }
 
 .stats {
@@ -621,11 +730,19 @@ a.card:hover {
 
 /* ---------- Rodapé ---------- */
 .footer {
-  padding: 48px var(--gutter);
+  padding: 48px var(--gutter) 32px;
   background: var(--color-black);
+  color: var(--color-cream);
 }
 
 .footerContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.footerBrand {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -644,18 +761,66 @@ a.card:hover {
   height: 55.773px;
 }
 
-.footerMeta {
+.footerAddress {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 4px;
+  font-style: normal;
 }
 
-.footerStatus {
+.footerChurch {
+  margin-bottom: 4px;
   color: var(--color-yellow);
 }
 
-.footerPending {
+.footerNav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 24px;
+  width: 100%;
+}
+
+.footerColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footerHeading {
+  color: var(--color-yellow);
+}
+
+.footerList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footerLink {
   color: var(--color-cream);
+  text-decoration: none;
+}
+
+.footerLink:hover {
+  color: var(--color-orange);
+  text-decoration: underline;
+}
+
+.footerLink:focus-visible {
+  outline: none;
+  border-radius: 4px;
+  box-shadow: var(--focus-ring);
+}
+
+.footerCopyright {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(236, 229, 219, 0.2);
+  color: rgba(236, 229, 219, 0.7);
+  font-size: 13px;
 }
 
 @media (min-width: 768px) {
@@ -666,25 +831,28 @@ a.card:hover {
     width: 120px;
     height: 66.927px;
   }
+  .footerNav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 1024px) {
   .footer {
     padding-top: 64px;
-    padding-bottom: 64px;
   }
   .footerContent {
     flex-direction: row;
-    align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: 64px;
+  }
+  .footerBrand {
+    flex: 0 0 auto;
   }
   .badge {
     padding: 16px;
     border-radius: 16px;
   }
-  .footerMeta {
-    flex: 0 1 51.93%;
-    gap: 12px;
+  .footerNav {
+    flex: 0 1 720px;
   }
 }

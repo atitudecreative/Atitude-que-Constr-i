@@ -48,7 +48,7 @@ export const progress = {
   pendingChip: 'DADOS FINANCEIROS PENDENTES',
   pendingNote: {
     desktop: 'Sem valores, percentuais ou estados inventados nesta versão.',
-    compact: 'O muro abaixo é conceitual e não apresenta valores, percentuais ou estados financeiros.',
+    compact: 'Sem valores, percentuais ou estados inventados nesta versão.',
   },
   stats: {
     total: 'TOTAL ARRECADADO',
@@ -57,6 +57,7 @@ export const progress = {
     pendingValue: 'PENDENTE',
     pendingUpdate: 'SEMANAL — A VALIDAR',
   },
+  carouselPlaceholder: (n: number) => `FOTO DA OBRA ${String(n).padStart(2, '0')}`,
 }
 
 export const contribute = {
@@ -99,7 +100,48 @@ export const contact = {
   },
 }
 
+// Rodapé com os dados do site institucional (igrejaatitude.com.br), conferidos em 04/12/2026.
+const site = 'https://igrejaatitude.com.br'
 export const footer = {
-  status: 'PRIMEIRA VERSÃO EDITÁVEL',
-  pending: 'Links institucionais, dados legais e conteúdo final do footer pendentes.',
+  church: 'Igreja Batista Atitude — Barra da Tijuca',
+  address: ['Rua Sylvio da Rocha Pollis, 751', 'Barra da Tijuca, Rio de Janeiro - RJ', 'CEP 22793-395'],
+  phone: { label: 'Tel: (21) 2430-2750', href: 'tel:+552124302750' },
+  whatsapp: { label: 'WhatsApp: (21) 99678-8184', href: 'https://wa.me/5521996788184' },
+  columns: [
+    {
+      title: 'Igreja',
+      links: [
+        { label: 'Conheça-nos', href: `${site}/sobre-nos/` },
+        { label: 'Células', href: 'https://app.jotivachurch.com.br/forms/626e85b6-eaff-48c5-967c-8ccf7fbbdfc3' },
+        { label: 'Contribuição', href: `${site}/contribuicao/` },
+        { label: 'Agenda', href: `${site}/agenda/` },
+      ],
+    },
+    {
+      title: 'Links úteis',
+      links: [
+        { label: 'Pedidos de oração', href: `${site}/contato/` },
+        { label: 'Conteúdos', href: `${site}/blog/` },
+      ],
+    },
+    {
+      title: 'Informações',
+      links: [
+        { label: 'Fale conosco', href: `${site}/contato/` },
+        { label: 'Trabalhe conosco', href: `${site}/contato/` },
+        { label: 'Onde estamos', href: `${site}/onde-estamos/` },
+      ],
+    },
+  ],
+  social: {
+    title: 'Redes sociais',
+    links: [
+      { label: 'Instagram', href: 'https://www.instagram.com/ibatitude' },
+      { label: 'YouTube', href: 'https://www.youtube.com/channel/UC75azx7rPcImmpNvIguyDRA' },
+      { label: 'Facebook', href: 'https://www.facebook.com/Ibatitude/' },
+      { label: 'Flickr', href: 'https://www.flickr.com/photos/152329057@N06/albums' },
+      { label: 'X (Twitter)', href: 'https://twitter.com/ibatitude' },
+    ],
+  },
+  copyright: (year: number) => `© ${year} Igreja Batista Atitude. Todos os direitos reservados.`,
 }

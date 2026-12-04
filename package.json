@@ -16,7 +16,7 @@
   "dependencies": {
     "@fontsource/inter": "^5.2.8",
     "bcryptjs": "^3.0.3",
-    "next": "^16.4.3",
+    "next": "^16.4.6",
     "nodemailer": "^10.3.1",
     "pg": "^8.23.1",
     "react": "^19.3.1",
@@ -32,7 +32,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.13.0",
-    "eslint-config-next": "^16.4.3",
+    "eslint-config-next": "^16.4.6",
     "tsx": "^4.20.5",
     "typescript": "^5.9.3",
     "vitest": "^5.0.5"

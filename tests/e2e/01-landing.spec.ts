@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 
 // Alturas das seções nos frames do Figma (Status, Header, Hero, Purpose, Progress, Contribute, Gallery, Contact, Footer).
 // Contato é maior no site por causa da caixa de consentimento LGPD (desvio documentado).
+// Progresso (carrossel no lugar do muro) e rodapé (dados institucionais) mudaram depois do V1 e não seguem mais essas alturas.
 const FIGMA: Record<number, number[]> = {
   1440: [40, 101.35, 636, 386, 688, 550, 724, 572, 226.93],
   1280: [40, 101.35, 636, 414, 688, 574, 724, 572, 226.93],
@@ -9,6 +10,7 @@ const FIGMA: Record<number, number[]> = {
   375: [52, 80, 848, 630, 1220, 938, 1012, 790, 291.77],
 }
 const CONTACT = 7
+const CHANGED_AFTER_V1 = [4, 8]
 
 for (const width of Object.keys(FIGMA).map(Number)) {
   test.describe(`landing ${width}px`, () => {
@@ -30,6 +32,7 @@ for (const width of Object.keys(FIGMA).map(Number)) {
         ),
       )
       FIGMA[width].forEach((expected, i) => {
+        if (CHANGED_AFTER_V1.includes(i)) return
         if (i === CONTACT) expect(heights[i]).toBeGreaterThanOrEqual(expected)
         else expect(Math.abs(heights[i] - expected), `seção ${i}`).toBeLessThanOrEqual(1)
       })
@@ -41,7 +44,8 @@ for (const width of Object.keys(FIGMA).map(Number)) {
       expect(brokenImages).toEqual([])
 
       await expect(page.getByRole('heading', { level: 1, name: 'Juntos pela expansão da promessa!' })).toBeVisible()
-      await expect(page.locator('main li[class*=brick]')).toHaveCount(12)
+      await expect(page.getByRole('region', { name: 'Fotos da obra' })).toBeVisible()
+      await expect(page.getByRole('contentinfo').getByRole('link', { name: 'Instagram' })).toHaveAttribute('href', 'https://www.instagram.com/ibatitude')
       await page.screenshot({ path: `test-results/screens/landing-${width}.png`, fullPage: true })
       expect(problems).toEqual([])
     })
@@ -64,7 +68,7 @@ test('navegação por teclado alcança menu, CTAs e formulário com foco visíve
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
   const focused: string[] = []
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 16; i++) {
     await page.keyboard.press('Tab')
     focused.push(await page.evaluate(() => (document.activeElement as HTMLElement).innerText || (document.activeElement as HTMLInputElement).name || ''))
   }

@@ -12,7 +12,7 @@ import { logger } from '@/server/logger'
 
 // Estado usado se o banco estiver indisponível: o mesmo estado "pendente" do Figma V1.
 const FALLBACK: LandingData = {
-  settings: { showStatusBar: true, leadFormApproved: false },
+  settings: { showStatusBar: false, leadFormApproved: false },
   progress: {
     published: false,
     totalRaisedCents: null,
@@ -28,6 +28,7 @@ const FALLBACK: LandingData = {
     { code: 'boleto', title: 'BOLETO', pendingDescription: 'Emissão, vencimento e instruções pendentes.', published: false, description: null, pixKey: null, url: null },
   ],
   gallery: [null, null, null],
+  carousel: [],
 }
 
 async function loadData(): Promise<LandingData> {
@@ -51,7 +52,7 @@ export default async function Home() {
       <main>
         <Hero />
         <Purpose />
-        <ProgressSection data={data.progress} />
+        <ProgressSection data={data.progress} photos={data.carousel} />
         <Contribute methods={data.methods} />
         <Gallery photos={data.gallery} />
         <Contact formApproved={data.settings.leadFormApproved} />

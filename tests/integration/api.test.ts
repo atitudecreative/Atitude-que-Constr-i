@@ -11,6 +11,9 @@ import { PUT as putSettings } from '@/app/api/admin/settings/route'
 import { POST as postGallery } from '@/app/api/admin/gallery/route'
 import { DELETE as deleteGallery } from '@/app/api/admin/gallery/[slot]/route'
 import { GET as getMedia } from '@/app/api/media/[slot]/route'
+import { POST as postCarousel } from '@/app/api/admin/carousel/route'
+import { DELETE as deleteCarousel } from '@/app/api/admin/carousel/[slot]/route'
+import { GET as getObraMedia } from '@/app/api/media/obra/[slot]/route'
 import { GET as health } from '@/app/api/health/route'
 import { getLandingData } from '@/server/campaign'
 import { ctx, createUser, db, noCtx, req, resetDb } from '../helpers'
@@ -225,6 +228,37 @@ describe('conteúdo da campanha', () => {
     expect(del.status).toBe(200)
     expect((await getMedia(req('/api/media/2'), ctx({ slot: '2' }))).status).toBe(404)
     expect((await getMedia(req('/api/media/9'), ctx({ slot: '9' }))).status).toBe(400)
+  })
+
+  it('carrossel da obra: até 10 fotos, separado da galeria, e só as enviadas vão para a página', async () => {
+    const cookie = await signIn()
+    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64')
+    const form = new FormData()
+    form.set('slot', '7')
+    form.set('altText', 'Fundação concluída')
+    form.set('file', new File([png], 'obra.png', { type: 'image/png' }))
+    const res = await postCarousel(req('/api/admin/carousel', { method: 'POST', cookie, body: form }), noCtx)
+    expect(res.status).toBe(200)
+    const photos = await res.json()
+    expect(photos).toHaveLength(10)
+    expect(photos[6]).toMatchObject({ slot: 7, altText: 'Fundação concluída', src: expect.stringMatching(/^\/api\/media\/obra\/7\?v=/) })
+
+    const landing = await getLandingData()
+    expect(landing.carousel).toEqual([expect.objectContaining({ slot: 7 })])
+    expect(landing.gallery.every((p) => p === null)).toBe(true)
+
+    const media = await getObraMedia(req('/api/media/obra/7'), ctx({ slot: '7' }))
+    expect(media.headers.get('content-type')).toBe('image/png')
+    expect((await getMedia(req('/api/media/7'), ctx({ slot: '7' }))).status).toBe(400)
+
+    const outOfRange = new FormData()
+    outOfRange.set('slot', '11')
+    outOfRange.set('altText', 'Foto')
+    outOfRange.set('file', new File([png], 'obra.png', { type: 'image/png' }))
+    expect((await postCarousel(req('/api/admin/carousel', { method: 'POST', cookie, body: outOfRange }), noCtx)).status).toBe(400)
+
+    expect((await deleteCarousel(req('/api/admin/carousel/7', { method: 'DELETE', cookie }), ctx({ slot: '7' }))).status).toBe(200)
+    expect((await getObraMedia(req('/api/media/obra/7'), ctx({ slot: '7' }))).status).toBe(404)
   })
 
   it('configurações (admin)', async () => {
