@@ -1,5 +1,6 @@
 import { footer } from '@/content/landing'
 import { Logo } from '@/components/ui/Logo'
+import { TornEdge } from './TornEdge'
 import styles from './landing.module.css'
 
 function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
@@ -12,7 +13,8 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
 
 export function SiteFooter() {
   return (
-    <footer className={styles.footer}>
+    <footer className={`${styles.footer} ${styles.grain}`}>
+      <TornEdge side="top" flip className={styles.footerTorn} />
       <div className={`${styles.inner} ${styles.footerContent}`}>
         <div className={styles.footerBrand}>
           <div className={styles.badge}>

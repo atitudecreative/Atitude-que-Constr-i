@@ -10,7 +10,20 @@
   --color-green: #265f56; /* Brand/Green */
   --color-yellow: #ebc21a; /* Brand/Yellow */
   --color-lavender: #808bc3; /* Brand/Lavender */
-  --color-input-border: rgba(38, 95, 86, 0.55);
+
+  /* Rebranding (dez/2026), a partir da hero inspirada no site institucional.
+     Pares com contraste AA: creme/vermelho 5,41 · amarelo/vermelho-profundo 4,75 · vermelho/creme 5,41 · laranja/ink 6,18 */
+  --color-red: #a8301a;
+  --color-red-deep: #962612;
+  --color-red-dark: #7e1f0f;
+  --color-red-torn: #8f2212;
+  --color-ink: #2a0f08;
+  --color-paper: #f6f1e9;
+  --color-sand: #f1cfa8;
+  --gradient-red: linear-gradient(160deg, var(--color-red-dark) 0%, var(--color-red-deep) 45%, var(--color-red) 100%);
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  --color-input-border: rgba(168, 48, 26, 0.45);
 
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
