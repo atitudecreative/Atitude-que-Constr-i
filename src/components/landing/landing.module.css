@@ -145,14 +145,60 @@
 }
 
 /* ---------- Hero ---------- */
+/* Degradê: o lado do texto fica no vermelho-escuro (creme com contraste AA), o laranja da marca fica atrás do pastor */
 .hero {
+  position: relative;
   padding-top: 0;
   padding-bottom: 0;
   overflow: hidden;
-  background: var(--color-black);
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 85%, rgba(242, 145, 73, 0.55), transparent 70%),
+    linear-gradient(180deg, #962612 0%, #a8301a 38%, #d4532a 64%, var(--color-orange) 100%);
 }
 
-/* Conteúdo da hero alinhado ao grid; o fundo escuro vai de ponta a ponta */
+.heroBackdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Logo gigante esmaecido, como as letras grandes do site institucional */
+.heroWatermark {
+  position: absolute;
+  right: -18%;
+  bottom: 14%;
+  width: 120%;
+  height: auto;
+  opacity: 0.08;
+  filter: brightness(0) invert(1);
+}
+
+.heroTorn {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 64px;
+}
+
+.heroTornRed {
+  fill: #8f2212;
+}
+
+.heroTornCream {
+  fill: var(--color-cream);
+}
+
+/* Granulado de papel (ruído SVG) sobre o degradê */
+.heroGrain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 .heroCard {
   position: relative;
   display: flex;
@@ -171,7 +217,8 @@
 }
 
 .heroEyebrow {
-  color: var(--color-yellow);
+  color: var(--color-cream);
+  opacity: 0.85;
 }
 
 .heroVisual {
@@ -180,27 +227,7 @@
   margin-top: 16px;
 }
 
-.heroCircle {
-  position: absolute;
-  left: 50%;
-  bottom: 40px;
-  width: 340px;
-  height: 340px;
-  border-radius: 50%;
-  background: var(--color-orange);
-  transform: translateX(-50%);
-}
-
-.heroTopo {
-  position: absolute;
-  left: 8px;
-  top: 24px;
-  width: 140px;
-  height: auto;
-  opacity: 0.9;
-}
-
-/* Pastor em pé, apoiado na base do cartão */
+/* Pastor em pé, com a base escondida atrás do papel rasgado */
 .heroPastor {
   position: absolute;
   left: 50%;
@@ -217,17 +244,25 @@
   .heroVisual {
     height: 520px;
   }
-  .heroCircle {
-    width: 440px;
-    height: 440px;
-  }
-  .heroTopo {
-    left: 32px;
-    width: 200px;
+  .heroTorn {
+    height: 90px;
   }
 }
 
 @media (min-width: 1024px) {
+  .hero {
+    background:
+      radial-gradient(ellipse 45% 75% at 78% 60%, rgba(242, 145, 73, 0.6), transparent 70%),
+      linear-gradient(100deg, #962612 0%, #a8301a 42%, #d4532a 60%, var(--color-orange) 78%, #f29149 100%);
+  }
+  .heroWatermark {
+    right: -6%;
+    bottom: 22%;
+    width: 62%;
+  }
+  .heroTorn {
+    height: 120px;
+  }
   .heroCard {
     flex-direction: row;
     align-items: stretch;
@@ -237,30 +272,16 @@
     flex: 1 1 0;
     min-width: 0;
     justify-content: center;
-    padding: 80px 0;
+    padding: 80px 0 120px;
   }
   .heroVisual {
     flex: 0 0 48%;
     height: auto;
     margin-top: 0;
   }
-  .heroCircle {
-    left: auto;
-    right: 6%;
-    bottom: 56px;
-    width: 500px;
-    height: 500px;
-    transform: none;
-  }
-  .heroTopo {
-    left: 0;
-    top: auto;
-    bottom: 64px;
-    width: 220px;
-  }
   .heroPastor {
     left: auto;
-    right: 4%;
+    right: 6%;
     height: 94%;
     transform: none;
   }

@@ -1,7 +1,7 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from 'react'
 import styles from './ui.module.css'
 
-type Variant = 'primary' | 'accent'
+type Variant = 'primary' | 'accent' | 'light'
 
 function classes(variant: Variant, extra?: string) {
   return [styles.button, styles[variant], extra].filter(Boolean).join(' ')

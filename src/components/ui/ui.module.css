@@ -45,6 +45,12 @@
   filter: brightness(1.06);
 }
 
+/* Botão claro, para fundos laranja/vermelho */
+.light {
+  background: var(--color-cream);
+  color: var(--color-black);
+}
+
 /* AQ / Pending / Chip */
 .chip {
   display: inline-flex;
