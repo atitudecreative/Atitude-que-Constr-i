@@ -145,152 +145,145 @@
 }
 
 /* ---------- Hero ---------- */
+/* Degradê: o lado do texto fica no vermelho-escuro (creme com contraste AA), o laranja da marca fica atrás do pastor */
 .hero {
-  padding-top: 56px;
-  padding-bottom: 56px;
+  position: relative;
+  padding-top: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 85%, rgba(242, 145, 73, 0.55), transparent 70%),
+    linear-gradient(180deg, #962612 0%, #a8301a 38%, #d4532a 64%, var(--color-orange) 100%);
 }
 
-.heroContent {
+.heroBackdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Logo gigante esmaecido, como as letras grandes do site institucional */
+.heroWatermark {
+  position: absolute;
+  right: -18%;
+  bottom: 14%;
+  width: 120%;
+  height: auto;
+  opacity: 0.08;
+  filter: brightness(0) invert(1);
+}
+
+.heroTorn {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 64px;
+}
+
+.heroTornRed {
+  fill: #8f2212;
+}
+
+.heroTornCream {
+  fill: var(--color-cream);
+}
+
+/* Granulado de papel (ruído SVG) sobre o degradê */
+.heroGrain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.heroCard {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 32px;
 }
 
 .heroText {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 32px;
+  gap: 24px;
+  padding-top: 48px;
   color: var(--color-cream);
 }
 
 .heroEyebrow {
-  color: var(--color-yellow);
+  color: var(--color-cream);
+  opacity: 0.85;
 }
 
-/* Hero / Visual IDV — posições relativas à largura do bloco (cqw) */
 .heroVisual {
-  container-type: inline-size;
   position: relative;
-  flex-shrink: 0;
-  width: 100%;
-  height: 260px;
-  overflow: hidden;
-  border-radius: 28px;
-  background: var(--color-black);
+  height: 400px;
+  margin-top: 16px;
 }
 
-.heroCircle {
+/* Pastor em pé, com a base escondida atrás do papel rasgado */
+.heroPastor {
   position: absolute;
-  left: 42cqw;
-  top: -24cqw;
-  width: 78cqw;
-  height: 78cqw;
-  border-radius: 50%;
-  background: var(--color-orange);
-}
-
-.heroSurface {
-  position: absolute;
-  left: 24px;
-  top: 115px;
-  width: 78cqw;
-  height: 120px;
-  border-radius: 24px;
-  background: var(--color-cream);
-}
-
-.heroLogo {
-  position: absolute;
-  left: 44px;
-  top: 134px;
-  width: 150px;
-  height: 83.659px;
-}
-
-.heroTopo {
-  position: absolute;
-  right: 10px;
-  top: 150px;
-  width: 160px;
-  height: 100px;
-}
-
-.heroTopoDesktop {
-  display: none;
+  left: 50%;
+  bottom: 0;
+  width: auto;
+  height: 100%;
+  transform: translateX(-50%);
 }
 
 @media (min-width: 768px) {
-  .hero {
-    padding-top: 72px;
-    padding-bottom: 72px;
+  .heroText {
+    padding-top: 64px;
   }
   .heroVisual {
-    height: 360px;
+    height: 520px;
   }
-  .heroSurface {
-    top: 180px;
-    height: 155px;
-  }
-  .heroLogo {
-    top: 202px;
-    width: 210px;
-    height: 117.123px;
-  }
-  .heroTopo {
-    top: 250px;
+  .heroTorn {
+    height: 90px;
   }
 }
 
 @media (min-width: 1024px) {
   .hero {
-    padding-top: 88px;
-    padding-bottom: 88px;
+    background:
+      radial-gradient(ellipse 45% 75% at 78% 60%, rgba(242, 145, 73, 0.6), transparent 70%),
+      linear-gradient(100deg, #962612 0%, #a8301a 42%, #d4532a 60%, var(--color-orange) 78%, #f29149 100%);
   }
-  .heroContent {
+  .heroWatermark {
+    right: -6%;
+    bottom: 22%;
+    width: 62%;
+  }
+  .heroTorn {
+    height: 120px;
+  }
+  .heroCard {
     flex-direction: row;
-    align-items: center;
-    gap: 64px;
+    align-items: stretch;
+    min-height: 640px;
   }
   .heroText {
-    flex: 665 1 0;
+    flex: 1 1 0;
     min-width: 0;
-    gap: 24px;
+    justify-content: center;
+    padding: 80px 0 120px;
   }
   .heroVisual {
-    flex: 615 1 0;
-    min-width: 0;
-    height: 460px;
-    border-radius: 32px;
+    flex: 0 0 48%;
+    height: auto;
+    margin-top: 0;
   }
-  .heroCircle {
-    top: -18cqw;
-    width: 72cqw;
-    height: 72cqw;
-  }
-  .heroSurface {
-    left: 32px;
-    top: 220px;
-    width: 72cqw;
-    height: 190px;
-    border-radius: 28px;
-  }
-  .heroLogo {
-    left: 56px;
-    top: 260px;
-    width: 250px;
-    height: 139.432px;
-  }
-  .heroTopo {
-    display: none;
-  }
-  .heroTopoDesktop {
-    display: block;
-    position: absolute;
-    right: 20px;
-    top: 280px;
-    width: 220px;
-    height: 150px;
+  .heroPastor {
+    left: auto;
+    right: 6%;
+    height: 94%;
+    transform: none;
   }
 }
 

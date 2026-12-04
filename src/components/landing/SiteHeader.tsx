@@ -29,7 +29,7 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
-          <ButtonLink href={header.cta.href}>
+          <ButtonLink href={header.cta.href} variant="accent">
             <span className={styles.ctaDesktop}>{header.cta.desktop}</span>
             <span className={styles.ctaTablet}>{header.cta.tablet}</span>
             <span className={styles.ctaMobile}>{header.cta.mobile}</span>
