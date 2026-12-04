@@ -5,7 +5,7 @@ import styles from './landing.module.css'
 export function Hero() {
   return (
     <section id={anchors.top} className={`${styles.section} ${styles.hero}`} aria-labelledby="hero-title">
-      {/* O cartão escuro da identidade visual ocupa toda a hero: texto à esquerda, pastor à direita */}
+      {/* Faixa escura de ponta a ponta: texto à esquerda, pastor à direita */}
       <div className={`${styles.inner} ${styles.heroCard}`}>
         <div className={styles.heroText}>
           <p className={`${styles.heroEyebrow} t-eyebrow`}>{hero.eyebrow}</p>

@@ -146,19 +146,17 @@
 
 /* ---------- Hero ---------- */
 .hero {
-  padding-top: 8px;
-  padding-bottom: 24px;
-  background: var(--color-cream);
+  padding-top: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+  background: var(--color-black);
 }
 
-/* Cartão escuro da identidade visual, expandido para ser a própria hero */
+/* Conteúdo da hero alinhado ao grid; o fundo escuro vai de ponta a ponta */
 .heroCard {
   position: relative;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  border-radius: 28px;
-  background: var(--color-black);
 }
 
 .heroText {
@@ -168,7 +166,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 24px;
-  padding: 40px 24px 0;
+  padding-top: 48px;
   color: var(--color-cream);
 }
 
@@ -213,15 +211,8 @@
 }
 
 @media (min-width: 768px) {
-  .hero {
-    padding-top: 12px;
-    padding-bottom: 32px;
-  }
-  .heroCard {
-    border-radius: 32px;
-  }
   .heroText {
-    padding: 56px 48px 0;
+    padding-top: 64px;
   }
   .heroVisual {
     height: 520px;
@@ -237,20 +228,16 @@
 }
 
 @media (min-width: 1024px) {
-  .hero {
-    padding-bottom: 40px;
-  }
   .heroCard {
     flex-direction: row;
     align-items: stretch;
-    min-height: 620px;
-    border-radius: 40px;
+    min-height: 640px;
   }
   .heroText {
     flex: 1 1 0;
     min-width: 0;
     justify-content: center;
-    padding: 72px 0 72px 64px;
+    padding: 80px 0;
   }
   .heroVisual {
     flex: 0 0 48%;
