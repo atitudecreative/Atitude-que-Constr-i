@@ -29,7 +29,6 @@ test('publicar dados no painel atualiza a landing page', async ({ page, context 
   await page.getByLabel('TOTAL ARRECADADO (R$)').fill('125.430,50')
   await page.getByLabel('PAGAMENTOS (QUANTIDADE)').fill('318')
   await page.getByLabel('ATUALIZAÇÃO').fill('Semanal')
-  await page.getByLabel('PARTES CONCLUÍDAS').fill('5')
   await page.getByLabel('Publicar no site').check()
   await page.getByRole('button', { name: 'Salvar' }).click()
   await expect(page.getByText('Prestação de contas salva.')).toBeVisible()
@@ -56,6 +55,14 @@ test('publicar dados no painel atualiza a landing page', async ({ page, context 
     await expect(form.getByText('Foto salva.')).toBeVisible()
   }
 
+  // Carrossel da obra: uma foto
+  await page.getByRole('link', { name: 'Fotos da obra' }).click()
+  const slot = page.locator('form').filter({ hasText: 'Foto 01' })
+  await slot.getByLabel(/ENVIAR FOTO/).setInputFiles(png)
+  await slot.getByLabel('DESCRIÇÃO DA FOTO (ACESSIBILIDADE)').fill('Obra, fundação')
+  await slot.getByRole('button', { name: 'Salvar' }).click()
+  await expect(slot.getByText('Foto salva.')).toBeVisible()
+
   // Landing reflete os dados reais
   const site = await context.newPage()
   await site.goto('/')
@@ -64,7 +71,7 @@ test('publicar dados no painel atualiza a landing page', async ({ page, context 
   await expect(progress.getByText('318', { exact: true })).toBeVisible()
   await expect(progress.getByText('SEMANAL', { exact: true })).toBeVisible()
   await expect(progress.getByText('DADOS FINANCEIROS PENDENTES')).toHaveCount(0)
-  await expect(progress.locator('li[class*=brickDone]')).toHaveCount(5)
+  await expect(progress.getByRole('img', { name: 'Obra, fundação' })).toBeVisible()
   const cardLink = site.locator('#como-contribuir').getByRole('link', { name: /CARTÃO/ })
   await expect(cardLink).toHaveAttribute('href', 'https://pagamento.exemplo.com/atitude')
   await expect(site.getByRole('img', { name: 'Terreno, vista 2' })).toBeVisible()

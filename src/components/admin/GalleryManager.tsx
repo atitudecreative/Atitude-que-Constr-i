@@ -7,7 +7,9 @@ import { FieldError, Notice } from './Notice'
 import { useSubmit } from './useSubmit'
 import styles from './admin.module.css'
 
-function Slot({ slot, photo, onChange }: { slot: number; photo: GalleryPhoto | null; onChange: (g: (GalleryPhoto | null)[]) => void }) {
+type SlotProps = { slot: number; photo: GalleryPhoto | null; endpoint: string; hint: string; onChange: (g: (GalleryPhoto | null)[]) => void }
+
+function Slot({ slot, photo, endpoint, hint, onChange }: SlotProps) {
   const { pending, notice, fieldErrors, submit } = useSubmit()
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -15,7 +17,7 @@ function Slot({ slot, photo, onChange }: { slot: number; photo: GalleryPhoto | n
     const form = event.currentTarget
     const data = new FormData(form)
     data.set('slot', String(slot))
-    const saved = await submit<(GalleryPhoto | null)[]>('/api/admin/gallery', { method: 'POST', body: data }, 'Foto salva.')
+    const saved = await submit<(GalleryPhoto | null)[]>(endpoint, { method: 'POST', body: data }, 'Foto salva.')
     if (saved) {
       onChange(saved)
       form.reset()
@@ -24,7 +26,7 @@ function Slot({ slot, photo, onChange }: { slot: number; photo: GalleryPhoto | n
 
   async function remove() {
     if (!window.confirm(`Remover a foto ${slot}? O site voltará a mostrar o espaço reservado.`)) return
-    const saved = await submit<(GalleryPhoto | null)[]>(`/api/admin/gallery/${slot}`, { method: 'DELETE' }, 'Foto removida.')
+    const saved = await submit<(GalleryPhoto | null)[]>(`${endpoint}/${slot}`, { method: 'DELETE' }, 'Foto removida.')
     if (saved) onChange(saved)
   }
 
@@ -42,7 +44,7 @@ function Slot({ slot, photo, onChange }: { slot: number; photo: GalleryPhoto | n
       <div className={styles.field}>
         <label className={`${styles.label} t-eyebrow`} htmlFor={`file-${slot}`}>{photo ? 'SUBSTITUIR FOTO' : 'ENVIAR FOTO'}</label>
         <input className={styles.input} id={`file-${slot}`} name="file" type="file" accept="image/jpeg,image/png,image/webp" />
-        <span className={styles.hint}>JPG, PNG ou WebP, até 5 MB. Recorte final: proporção aproximada de 5:3.</span>
+        <span className={styles.hint}>JPG, PNG ou WebP, até 5 MB. {hint}</span>
       </div>
       <div className={styles.field}>
         <label className={`${styles.label} t-eyebrow`} htmlFor={`alt-${slot}`}>DESCRIÇÃO DA FOTO (ACESSIBILIDADE)</label>
@@ -62,12 +64,14 @@ function Slot({ slot, photo, onChange }: { slot: number; photo: GalleryPhoto | n
   )
 }
 
-export function GalleryManager({ initial }: { initial: (GalleryPhoto | null)[] }) {
+type ManagerProps = { initial: (GalleryPhoto | null)[]; endpoint?: string; hint?: string }
+
+export function GalleryManager({ initial, endpoint = '/api/admin/gallery', hint = 'Recorte final: proporção aproximada de 5:3.' }: ManagerProps) {
   const [gallery, setGallery] = useState(initial)
   return (
     <div className={styles.photoGrid}>
       {gallery.map((photo, i) => (
-        <Slot key={i} slot={i + 1} photo={photo} onChange={setGallery} />
+        <Slot key={i} slot={i + 1} photo={photo} endpoint={endpoint} hint={hint} onChange={setGallery} />
       ))}
     </div>
   )

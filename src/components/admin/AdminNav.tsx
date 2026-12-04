@@ -7,6 +7,7 @@ import styles from './admin.module.css'
 
 const TABS: { href: string; label: string; roles: Role[] }[] = [
   { href: '/admin/progresso', label: 'Prestação de contas', roles: ['admin', 'editor'] },
+  { href: '/admin/carrossel', label: 'Fotos da obra', roles: ['admin', 'editor'] },
   { href: '/admin/contribuicao', label: 'Formas de contribuição', roles: ['admin', 'editor'] },
   { href: '/admin/galeria', label: 'Fotos do terreno', roles: ['admin', 'editor'] },
   { href: '/admin/leads', label: 'Cadastros', roles: ['admin'] },

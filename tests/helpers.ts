@@ -5,7 +5,7 @@ export const ORIGIN = 'http://localhost:3000'
 export const db = new Pool({ connectionString: process.env.DATABASE_URL })
 
 export async function resetDb() {
-  await db.query('TRUNCATE leads, admin_sessions, gallery_photos, rate_limits, audit_log RESTART IDENTITY')
+  await db.query('TRUNCATE leads, admin_sessions, gallery_photos, carousel_photos, rate_limits, audit_log RESTART IDENTITY')
   await db.query('DELETE FROM admin_users')
   await db.query('INSERT INTO campaign_progress (id) VALUES (1) ON CONFLICT DO NOTHING')
   await db.query('INSERT INTO site_settings (id) VALUES (1) ON CONFLICT DO NOTHING')

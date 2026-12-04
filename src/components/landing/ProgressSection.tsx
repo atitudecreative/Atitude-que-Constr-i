@@ -1,14 +1,13 @@
 import { anchors, progress as copy } from '@/content/landing'
 import { formatBRL, formatInteger } from '@/lib/format'
-import type { Progress } from '@/server/campaign'
+import type { GalleryPhoto, Progress } from '@/server/campaign'
 import { PendingChip } from '@/components/ui/PendingChip'
 import { ResponsiveText } from '@/components/ui/ResponsiveText'
+import { PhotoCarousel } from './PhotoCarousel'
 import styles from './landing.module.css'
 
-export function ProgressSection({ data }: { data: Progress }) {
+export function ProgressSection({ data, photos }: { data: Progress; photos: GalleryPhoto[] }) {
   const published = data.published
-  const completed = published ? (data.bricksCompleted ?? 0) : 0
-  const bricks = Array.from({ length: data.bricksTotal }, (_, i) => i + 1)
 
   const total = published && data.totalRaisedCents !== null ? formatBRL(data.totalRaisedCents) : copy.stats.pendingValue
   const payments = published && data.paymentsCount !== null ? formatInteger(data.paymentsCount) : copy.stats.pendingValue
@@ -34,22 +33,7 @@ export function ProgressSection({ data }: { data: Progress }) {
           )}
         </div>
 
-        <ul
-          className={styles.wall}
-          aria-label={published ? `${completed} de ${data.bricksTotal} partes concluídas` : 'Muro conceitual da campanha'}
-        >
-          {bricks.map((n) => {
-            const done = published && n <= completed
-            return (
-              <li key={n} className={`${styles.brick} ${done ? styles.brickDone : ''} t-ui`}>
-                <span aria-hidden="true">{published ? n : '?'}</span>
-                <span className="visually-hidden">
-                  {published ? `Parte ${n}: ${done ? 'concluída' : 'a concluir'}` : `Parte ${n}: pendente`}
-                </span>
-              </li>
-            )
-          })}
-        </ul>
+        <PhotoCarousel photos={photos} placeholderLabels={[1, 2, 3].map(copy.carouselPlaceholder)} />
 
         <dl className={styles.stats}>
           <div className={styles.stat}>

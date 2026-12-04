@@ -67,16 +67,9 @@ export function ProgressForm({ initial }: { initial: Progress }) {
           <input className={styles.input} id="frequency" name="frequency" maxLength={40} placeholder="Semanal" defaultValue={data.updateFrequency ?? ''} />
           <FieldError message={fieldErrors.updateFrequency} />
         </div>
-        <div className={styles.field}>
-          <label className={`${styles.label} t-eyebrow`} htmlFor="bricksTotal">PARTES DO MURO (TOTAL)</label>
-          <input className={styles.input} id="bricksTotal" name="bricksTotal" type="number" min={1} max={60} defaultValue={data.bricksTotal} required />
-          <FieldError message={fieldErrors.bricksTotal} />
-        </div>
-        <div className={styles.field}>
-          <label className={`${styles.label} t-eyebrow`} htmlFor="bricksCompleted">PARTES CONCLUÍDAS</label>
-          <input className={styles.input} id="bricksCompleted" name="bricksCompleted" type="number" min={0} max={60} defaultValue={data.bricksCompleted ?? ''} />
-          <FieldError message={fieldErrors.bricksCompleted} />
-        </div>
+        {/* O muro de partes saiu da página (agora é um carrossel de fotos); os valores seguem guardados sem edição. */}
+        <input type="hidden" name="bricksTotal" value={data.bricksTotal} />
+        <input type="hidden" name="bricksCompleted" value={data.bricksCompleted ?? ''} />
       </div>
       <label className={styles.check}>
         <input type="checkbox" name="published" defaultChecked={data.published} />

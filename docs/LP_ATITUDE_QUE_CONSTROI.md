@@ -221,16 +221,25 @@ O site fica no Render e o PostgreSQL no [Neon](https://neon.tech), porque o Rend
 - O site gratuito do Render "dorme" após 15 minutos sem acesso, e a primeira visita seguinte leva cerca de 1 minuto para abrir. Para a campanha no ar, use pelo menos o plano Starter.
 - O Neon gratuito suspende o banco quando ocioso (a primeira consulta depois disso demora um pouco mais), tem limite de armazenamento e restauração de histórico curta. Para esta LP o espaço é suficiente; confira os limites atuais no site do Neon e ative um plano pago se precisar de backup mais longo.
 
+### Mudanças depois do V1 (dezembro de 2026)
+
+- Faixa "V1 ESTRUTURAL" desligada (migration `002`; pode ser religada em Configurações).
+- O muro de 12 partes com "?" virou um **carrossel de fotos da obra**: até 10 fotos enviadas em `/admin/carrossel` ("Fotos da obra"), com setas, indicadores, toque e troca automática (pausa com mouse, foco ou "reduzir movimento"). As colunas `bricks_*` continuam no banco, sem uso na página.
+- Prestação de contas publicada com **valores provisórios** (ver Pendências).
+- Rodapé com os dados institucionais da Igreja Batista Atitude.
+- Next.js atualizado para 16.4.6, que corrige os avisos de segurança da 16.4.3.
+
 ## 7. Pendências
 
 | Item | Responsável | Impacto até resolver |
 |---|---|---|
 | Campos finais do formulário, texto de consentimento LGPD e ferramenta de destino (RD Station, HubSpot etc.) | Inbound | Os campos provisórios funcionam e os cadastros ficam no banco. Integrar exige configurar o webhook, ou um adaptador específico se a ferramenta não aceitar webhooks |
 | Política de privacidade e encarregado de dados (DPO) | Jurídico ou Igreja | O consentimento cita a LGPD, mas não há link para a política. **Recomendado antes de divulgar** |
-| Valores da prestação de contas, regra das 12 partes do muro e frequência de atualização | Tesouraria | O site mostra "PENDENTE", como no Figma |
+| Valores reais da prestação de contas | Tesouraria | **O site mostra valores PROVISÓRIOS inventados** (R$ 487.350,00, 1.248 pagamentos, semanal), gravados pela migration `002`. Troque em `/admin/progresso` antes de divulgar |
+| Fotos da obra para o carrossel da prestação de contas (até 10, proporção 16:9) | Comunicação | O carrossel mostra 3 espaços reservados até as fotos serem enviadas em `/admin/carrossel` |
 | Chave PIX, PIX recorrente, links de cartão e boleto e gateway | Tesouraria e financeiro | Os cards mostram os textos pendentes do Figma. Esta LP **não processa pagamentos**: ela só leva ao link do gateway escolhido |
 | 3 fotos do terreno aprovadas | Comunicação | Os placeholders do Figma continuam no lugar |
-| Conteúdo do rodapé (links institucionais e dados legais) | Comunicação ou jurídico | O texto pendente do Figma continua no lugar |
+| Rodapé: CNPJ, e-mail e link da política de privacidade | Comunicação ou jurídico | O rodapé já traz endereço, telefones, links e redes do site igrejaatitude.com.br (conferidos em 04/12/2026); faltam os itens que aquele site também não tem |
 | Fonte definitiva ("Neue Haas" e "Inner") e licença web | Design | Inter no lugar |
 | Imagem de compartilhamento (Open Graph) e favicon definitivo | Design | O favicon usa o logo |
 | Hospedagem, domínio, banco de produção e SMTP | TI ou Igreja | Nada foi publicado |
