@@ -3,11 +3,11 @@ import styles from './landing.module.css'
 
 export function Purpose() {
   return (
-    <section id={anchors.about} className={`${styles.section} ${styles.cream}`} aria-labelledby="purpose-title">
+    <section id={anchors.about} className={`${styles.section} ${styles.cream} ${styles.paper}`} aria-labelledby="purpose-title">
       <div className={`${styles.inner} ${styles.purposeContent}`}>
         <div className={styles.purposeHeading}>
-          <p className={`${styles.eyebrowOrange} t-eyebrow`}>{purpose.eyebrow}</p>
-          <h2 id="purpose-title" className={`${styles.titleGreen} t-heading`}>
+          <p className={`${styles.eyebrowAccent} t-eyebrow`}>{purpose.eyebrow}</p>
+          <h2 id="purpose-title" className={`${styles.titleAccent} t-heading`}>
             {purpose.title}
           </h2>
         </div>

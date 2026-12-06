@@ -4,6 +4,7 @@ import type { GalleryPhoto, Progress } from '@/server/campaign'
 import { PendingChip } from '@/components/ui/PendingChip'
 import { ResponsiveText } from '@/components/ui/ResponsiveText'
 import { PhotoCarousel } from './PhotoCarousel'
+import { TornEdge } from './TornEdge'
 import styles from './landing.module.css'
 
 export function ProgressSection({ data, photos }: { data: Progress; photos: GalleryPhoto[] }) {
@@ -14,7 +15,7 @@ export function ProgressSection({ data, photos }: { data: Progress; photos: Gall
   const update = published && data.updateFrequency ? data.updateFrequency.toUpperCase() : copy.stats.pendingUpdate
 
   return (
-    <section id={anchors.progress} className={`${styles.section} ${styles.black}`} aria-labelledby="progress-title">
+    <section id={anchors.progress} className={`${styles.section} ${styles.red} ${styles.grain}`} aria-labelledby="progress-title">
       <div className={`${styles.inner} ${styles.progress}`}>
         <div className={styles.progressHeader}>
           <div className={styles.progressTitle}>
@@ -50,6 +51,8 @@ export function ProgressSection({ data, photos }: { data: Progress; photos: Gall
           </div>
         </dl>
       </div>
+      <TornEdge side="top" flip />
+      <TornEdge side="bottom" accent />
     </section>
   )
 }

@@ -1,15 +1,16 @@
 import { anchors, gallery as copy } from '@/content/landing'
 import type { GalleryPhoto } from '@/server/campaign'
 import { PendingChip } from '@/components/ui/PendingChip'
+import { TornEdge } from './TornEdge'
 import styles from './landing.module.css'
 
 export function Gallery({ photos }: { photos: (GalleryPhoto | null)[] }) {
   const complete = photos.every(Boolean)
   return (
-    <section id={anchors.gallery} className={`${styles.section} ${styles.cream}`} aria-labelledby="gallery-title">
+    <section id={anchors.gallery} className={`${styles.section} ${styles.red} ${styles.grain}`} aria-labelledby="gallery-title">
       <div className={`${styles.inner} ${styles.gallery}`}>
-        <p className={`${styles.eyebrowOrange} t-eyebrow`}>{copy.eyebrow}</p>
-        <h2 id="gallery-title" className={`${styles.titleGreen} ${styles.galleryTitle} t-heading`}>
+        <p className={`${styles.eyebrowYellow} t-eyebrow`}>{copy.eyebrow}</p>
+        <h2 id="gallery-title" className={`${styles.galleryTitle} t-heading`}>
           {copy.title}
         </h2>
         {!complete && <PendingChip>{copy.pendingChip}</PendingChip>}
@@ -34,6 +35,8 @@ export function Gallery({ photos }: { photos: (GalleryPhoto | null)[] }) {
           ))}
         </ul>
       </div>
+      <TornEdge side="top" />
+      <TornEdge side="bottom" accent flip />
     </section>
   )
 }
